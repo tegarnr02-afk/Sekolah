@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Foto - SDN SIMOKERTO 1 SURABAYA</title>
+  <!-- AOS CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    main { flex: 1; }
+
+    /* Navbar sama persis */
+    nav {
+      background-color: #fff;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:15px 60px; box-shadow:0 2px 5px rgba(0,0,0,0.1);
+      position: sticky; top:0; z-index:1000;
+    }
+    nav .logo { display:flex; align-items:center; }
+    nav .logo img { height:60px; margin-right:12px; }
+    nav .logo h1 { font-size:20px; margin:0; color:#003399; }
+    nav .logo h2 { font-size:14px; margin:0; color:#444; }
+    nav ul { list-style:none; display:flex; gap:30px; margin:0; padding:0; }
+    nav ul li { position:relative; }
+    nav ul li a { text-decoration:none; color:#000; font-weight:bold; padding:8px 12px; display:block; }
+    nav ul li a:hover { color:#003399; }
+    nav ul li ul { display:none; position:absolute; top:35px; left:0; background:#fff; padding:10px 0;
+                   box-shadow:0 4px 8px rgba(0,0,0,0.2); border-radius:6px; min-width:180px; z-index:1000; }
+    nav ul li:hover ul { display:block; }
+    nav ul li ul li a { padding:8px 20px; color:#000; }
+    nav ul li ul li a:hover { background-color:#f0f0f0; color:#003399; }
+
+    /* Galeri Foto */
+    section {
+      max-width:1100px;
+      margin:40px auto;
+      padding:20px;
+    }
+    section h2 {
+      font-size:28px;
+      margin-bottom:20px;
+      text-align:center;
+      color:#003399;
+    }
+    .search-filter {
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      justify-content:center;
+      margin-bottom:25px;
+    }
+    .search-filter input, .search-filter select {
+      padding:10px;
+      font-size:14px;
+      border:1px solid #ccc;
+      border-radius:6px;
+    }
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+      gap:20px;
+    }
+    .gallery-item {
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .gallery-item:hover { transform: scale(1.05); }
+    .gallery-item img { width:100%; height:200px; object-fit:cover; display:block; }
+    .gallery-item p {
+      margin:0;
+      padding:10px;
+      text-align:center;
+      background:#003399;
+      color:white;
+    }
+
+    footer {
+      background-color:#003399;
+      color:white;
+      text-align:center;
+      padding:20px 0;
+      margin-top:auto;
+    }
+    footer p { margin:0; font-size:14px; }
+
+     /* Default: tombol tidak tampil di desktop */
+.menu-toggle {
+  display: none;
+}
+
+/* Tampilkan hanya di layar kecil */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+    font-size: 26px;
+    color: #003399;
+  }
+
+  /* Sembunyikan menu (ul) secara default di mobile */
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: white;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  }
+
+  /* Saat aktif (toggle), tampilkan */
+  nav ul.show {
+    display: flex;
+  }
+}
+
+
+    /* Footer */
+    footer {
+      background-color: #003399;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    footer p { margin: 0; font-size: 14px; }
+
+    /* Footer */
+footer {
+  background-color: #003399;
+  color: white;
+  margin-top: 30px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr; /* logo | menu+kontak | maps */
+  gap: 30px;
+  padding: 30px 50px;
+  align-items: start;
+}
+
+/* Logo */
+.footer-logo {
+  text-align: center;
+}
+.footer-logo img {
+  width: 150px;
+  margin-bottom: 10px;
+}
+.footer-logo h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.footer-logo p {
+  margin: 0;
+}
+
+/* Menu & kontak */
+.footer-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+.footer-menu ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-menu ul li {
+  margin: 6px 0;
+}
+.footer-menu ul li a {
+  color: white;
+  text-decoration: none;
+}
+.footer-menu ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Maps */
+.footer-maps iframe {
+  border-radius: 8px;
+  width: 100%;
+  height: 200px;
+}
+
+/* Sosmed */
+.footer-bottom {
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+}
+.sosmed a {
+  color: white;
+  margin: 0 8px;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+/* --- Responsif (Mobile Friendly) --- */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr; /* jadi 1 kolom */
+    text-align: center;
+    padding: 20px;
+  }
+
+  .footer-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .footer-menu ul {
+    padding: 0;
+  }
+
+  .footer-maps iframe {
+    height: 220px;
+  }
+
+  .footer-bottom {
+    font-size: 13px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">
+    <img src="img/logo.png" alt="Logo Sekolah">
+    <div>
+      <h1>SDN SIMOKERTO 1</h1>
+      <h2>SURABAYA</h2>
+    </div>
+  </div>
+  <div class="menu-toggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  <ul>
+    <li><a href="index.html">Beranda</a></li>
+    <li>
+      <a>Profil <i class="fa fa-caret-down"></i></a>
+      <ul>
+        <li><a href="vimi.html">Visi & Misi</a></li>
+        <li><a href="profil.html">Profil Sekolah</a></li>
+        <li><a href="guru.html">Guru & Karyawan</a></li>
+        <li><a href="fasilitas.html">Fasilitas</a></li>
+      </ul>
+    </li>
+    <li>
+      <a>Galeri <i class="fa fa-caret-down"></i></a>
+      <ul>
+        <li><a href="foto.html">Foto</a></li>
+        <li><a href="video.html">Video</a></li>
+      </ul>
+    </li>
+    <li><a href="kontak.html">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- Galeri Foto -->
+<main>
+  <section>
+    <h2>Galeri Foto Kegiatan</h2>
+
+    <div class="search-filter"data-aos="fade-up">
+      <input type="text" id="searchInput" placeholder="Cari kegiatan...">
+      <select id="categoryFilter">
+        <option value="all">Semua Kategori</option>
+        <option value="Maulid Nabi">Maulid Nabi</option>
+        <option value="lomba">Lomba</option>
+        <option value="Perpisahan">Perpisahan</option>
+        <option value="Pramuka">Pramuka</option>
+      </select>
+    </div>
+
+    
+    <div class="gallery" id="gallery"data-aos="fade-up">
+      <div class="gallery-item" data-name="Maulid Nabi" data-category="Maulid Nabi"data-aos="flip-up">
+        <img src="img/acara/maulid1.jpg" alt="Maulid Nabi">
+        <p>Maulid Nabi</p>
+      </div>
+        <div class="gallery-item" data-name="Maulid Nabi" data-category="Maulid Nabi"data-aos="flip-up">
+          <img src="img/acara/maulid2.jpg" alt="Maulid Nabi">
+          <p>Maulid Nabi</p>
+        </div>
+          <div class="gallery-item" data-name="Maulid Nabi" data-category="Maulid Nabi"data-aos="flip-up">
+            <img src="img/acara/maulid3.jpg" alt="Maulid Nabi">
+            <p>Maulid Nabi</p>
+          </div>
+      <div class="gallery-item" data-name="lomba" data-category="lomba"data-aos="flip-up">
+        <img src="img/acara/lomba1.jpg" alt="lomba">
+        <p>Lomba Agustusan</p>
+      </div>
+      <div class="gallery-item" data-name="lomba" data-category="lomba"data-aos="flip-up">
+        <img src="img/acara/lomba2.jpg" alt="lomba">
+        <p>Lomba Agustusan</p>
+      </div>
+      <div class="gallery-item" data-name="lomba" data-category="lomba"data-aos="flip-up">
+        <img src="img/acara/lomba3.jpg" alt="lomba">
+        <p>Lomba Agustusan</p>
+      </div>
+      <div class="gallery-item" data-name="Perpisahan" data-category="Perpisahan"data-aos="flip-up">
+        <img src="img/acara/pisah1.jpg" alt="Perpisahan">
+        <p>Perpisahan</p>
+      </div>
+      <div class="gallery-item" data-name="Perpisahan" data-category="Perpisahan"data-aos="flip-up">
+        <img src="img/acara/pisah2.jpg" alt="Perpisahan">
+        <p>Perpisahan</p>
+      </div>
+      <div class="gallery-item" data-name="Perpisahan" data-category="Perpisahan"data-aos="flip-up">
+        <img src="img/acara/pisah3.jpg" alt="Perpisahan">
+        <p>Perpisahan</p>
+      </div>
+      <div class="gallery-item" data-name="Pramuka" data-category="Pramuka"data-aos="flip-up">
+        <img src="img/acara/pramuka1.jpg" alt="Pramuka">
+        <p>Pramuka</p>
+      </div>
+      <div class="gallery-item" data-name="Pramuka" data-category="Pramuka"data-aos="flip-up">
+        <img src="img/acara/pramuka2.jpg" alt="Pramuka">
+        <p>Pramuka</p>
+      </div>
+      <div class="gallery-item" data-name="Pramuka" data-category="Pramuka"data-aos="flip-up">
+        <img src="img/acara/pramuka3.jpg" alt="Pramuka">
+        <p>Pramuka</p>
+      </div>
+    </div>
+    
+  </section>
+</main>
+
+<footer>
+  <div class="footer-container"data-aos="fade-up">
+    
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Logo SDN Simokerto 1">
+      <h3>SDN SIMOKERTO 1</h3>
+      <p>SURABAYA</p>
+    </div>
+
+    <!-- Menu + Kontak -->
+    <div class="footer-info">
+      <div class="footer-menu">
+        <h4>Menu Cepat</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="foto.html">Galeri Foto</a></li>
+          <li><a href="video.html">Galeri Video</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-kontak">
+        <h4>Kontak</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Jl. Simolawang Baru I No.8,<br>     Kec. Simokerto, Surabaya,<br>    Jawa Timur 60143</p>
+        <p><i class="fas fa-phone-alt"></i> (031) 3711162</p>
+        <p><i class="fas fa-envelope"></i> sdnsimokerto.satu@gmail.com</p>
+      </div>
+    </div>
+
+    <!-- Maps -->
+    <div class="footer-maps">
+      <h4>Lokasi Kami</h4>
+      <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.358413628015!2d112.74806647499606!3d-7.238979871254835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f911d30b37f3%3A0x1e14fa017d0f717f!2sSDN%20Simokerto%20I!5e0!3m2!1sid!2sid!4v1727858912345!5m2!1sid!2sid" 
+      width="100%" height="200" style="border:0; border-radius:8px;" 
+      allowfullscreen="" loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    
+    </div>
+
+  </div>
+
+  <!-- Sosmed -->
+  <div class="footer-bottom">
+    <div class="sosmed">
+      <a href="https://www.instagram.com/sdnsimokerto1/"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.youtube.com/results?search_query=sdn+simokerto+1"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>© 2025 SDN SIMOKERTO 1 SURABAYA. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 2000,   // durasi animasi (ms)
+    once: true,       // animasi hanya sekali saat muncul
+    offset: 100       // jarak sebelum animasi dimulai
+  });
+</script>
+
+<script>
+  
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navMenu = document.querySelector("nav ul");
+
+  menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("show");
+  });
+
+  const searchInput = document.getElementById("searchInput");
+  const categoryFilter = document.getElementById("categoryFilter");
+  const galleryItems = document.querySelectorAll(".gallery-item");
+
+  function filterGallery() {
+    const searchValue = searchInput.value.toLowerCase();
+    const categoryValue = categoryFilter.value;
+
+    galleryItems.forEach(item => {
+      const name = item.getAttribute("data-name").toLowerCase();
+      const category = item.getAttribute("data-category");
+      const matchSearch = name.includes(searchValue);
+      const matchCategory = categoryValue === "all" || category === categoryValue;
+
+      if (matchSearch && matchCategory) {
+        item.style.display = "block";
+      } else {
+        item.style.display = "none";
+      }
+    });
+  }
+
+  searchInput.addEventListener("input", filterGallery);
+  categoryFilter.addEventListener("change", filterGallery);
+</script>
+
+</body>
+</html>

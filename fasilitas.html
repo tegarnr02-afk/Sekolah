@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fasilitas Sekolah - SDN SIMOKERTO 1 SURABAYA</title>
+  <!-- AOS CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 60px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav .logo { display:flex; align-items:center; }
+    nav .logo img { height:60px; margin-right:12px; }
+    nav .logo h1 { font-size:20px; margin:0; color:#003399; }
+    nav .logo h2 { font-size:14px; margin:0; color:#444; }
+    nav ul { list-style:none; display:flex; gap:30px; margin:0; padding:0; }
+    nav ul li { position:relative; }
+    nav ul li a {
+      text-decoration:none;
+      color:#000;
+      font-weight:bold;
+      padding:8px 12px;
+      display:block;
+    }
+    nav ul li a:hover { color:#003399; }
+
+    nav ul li ul {
+      display:none;
+      position:absolute;
+      top:35px;
+      left:0;
+      background:#fff;
+      padding:10px 0;
+      box-shadow:0 4px 8px rgba(0,0,0,0.2);
+      border-radius:6px;
+      min-width:180px;
+      z-index:1000;
+    }
+    nav ul li:hover ul { display:block; }
+    nav ul li ul li a { padding:8px 20px; color:#000; }
+    nav ul li ul li a:hover { background-color:#f0f0f0; color:#003399; }
+
+    /* Fasilitas Section */
+    .fasilitas {
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .fasilitas h2 {
+      font-size: 32px;
+      margin-bottom: 40px;
+      color: #003399;
+    }
+    .fasilitas-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .fasilitas-item {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      overflow: hidden;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .fasilitas-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .fasilitas-item h3 {
+      margin: 15px 0 8px;
+      font-size: 20px;
+      color: #003399;
+    }
+    .fasilitas-item p {
+      font-size: 14px;
+      padding: 0 15px 20px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .fasilitas-item:hover {
+      transform: translateY(-6px);
+      background-color: #003399;
+    }
+    .fasilitas-item:hover h3,
+    .fasilitas-item:hover p {
+      color: #fff;
+    }
+
+    /* Default: tombol tidak tampil di desktop */
+.menu-toggle {
+  display: none;
+}
+
+/* Tampilkan hanya di layar kecil */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+    font-size: 26px;
+    color: #003399;
+  }
+
+  /* Sembunyikan menu (ul) secara default di mobile */
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: white;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  }
+
+  /* Saat aktif (toggle), tampilkan */
+  nav ul.show {
+    display: flex;
+  }
+}
+
+
+    /* Footer */
+    footer {
+      background-color: #003399;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    footer p { margin: 0; font-size: 14px; }
+
+    /* Footer */
+footer {
+  background-color: #003399;
+  color: white;
+  margin-top: 30px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr; /* logo | menu+kontak | maps */
+  gap: 30px;
+  padding: 30px 50px;
+  align-items: start;
+}
+
+/* Logo */
+.footer-logo {
+  text-align: center;
+}
+.footer-logo img {
+  width: 150px;
+  margin-bottom: 10px;
+}
+.footer-logo h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.footer-logo p {
+  margin: 0;
+}
+
+/* Menu & kontak */
+.footer-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+.footer-menu ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-menu ul li {
+  margin: 6px 0;
+}
+.footer-menu ul li a {
+  color: white;
+  text-decoration: none;
+}
+.footer-menu ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Maps */
+.footer-maps iframe {
+  border-radius: 8px;
+  width: 100%;
+  height: 200px;
+}
+
+/* Sosmed */
+.footer-bottom {
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+}
+.sosmed a {
+  color: white;
+  margin: 0 8px;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+/* --- Responsif (Mobile Friendly) --- */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr; /* jadi 1 kolom */
+    text-align: center;
+    padding: 20px;
+  }
+
+  .footer-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .footer-menu ul {
+    padding: 0;
+  }
+
+  .footer-maps iframe {
+    height: 220px;
+  }
+
+  .footer-bottom {
+    font-size: 13px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="img/logo.png" alt="Logo Sekolah">
+      <div>
+        <h1>SDN SIMOKERTO 1</h1>
+        <h2>SURABAYA</h2>
+      </div>
+    </div>
+    <div class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </div>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li>
+        <a>Profil <i class="fa fa-caret-down"></i></a>
+        <ul>
+          <li><a href="vimi.html">Visi & Misi</a></li>
+          <li><a href="profil.html">Profil Sekolah</a></li>
+          <li><a href="guru.html">Guru & Karyawan</a></li>
+          <li><a href="fasilitas.html">Fasilitas</a></li>
+        </ul>
+      </li>
+      <li>
+        <a>Galeri <i class="fa fa-caret-down"></i></a>
+        <ul>
+          <li><a href="foto.html">Foto</a></li>
+          <li><a href="video.html">Video</a></li>
+        </ul>
+      </li>
+      <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main -->
+  <main>
+    <section class="fasilitas">
+      <h2>Fasilitas Sekolah</h2>
+      <div class="fasilitas-container"data-aos="fade-up">
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/perpustakaan.png" alt="Perpustakaan">
+          <h3>Perpustakaan</h3>
+          <p>Perpustakaan SDN Simokerto 1 adalah ruang belajar yang nyaman dan inspiratif, dengan koleksi buku beragam serta sudut baca yang mendukung literasi mandiri maupun kelompok.</p>
+        </div>
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/lab.jpg" alt="Laboratorium">
+          <h3>Lab Komputer</h3>
+          <p>Lab komputer di SDN Simokerto 1 Fasilitas ini melengkapi berbagai sarana lainnya di sekolah dan mendukung keterampilan siswa dalam penggunaan perangkat lunak dasar serta pengenalan alat-alat komputer.</p>
+        </div>
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/lapangan.jpg" alt="Lapangan">
+          <h3>Lapangan Olahraga</h3>
+          <p>Di tengah area SDN Simokerto 1 Surabaya Lapangan ini bukan hanya berfungsi sebagai ruang olah raga, tetapi juga sebagai arena aktifitas siswa: untuk bermain bola, senam pagi, kegiatan ekstrakurikuler, dan upacara bendera.</p>
+        </div>
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/kandang-burung.jpg" alt="Ruang Multimedia">
+          <h3>Taman Satwa</h3>
+          <p>taman satwa di SDN Simokerto 1 merupakan taman satwa ini dilengakpi dengan burung dan tanaman bunga yang memberikan suasana segar dan alami di lingkungan sekolah.</p>
+        </div>
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/uks.jpg" alt="UKS">
+          <h3>UKS</h3>
+          <p>Ruang UKS ini menyediakan tempat di mana siswa bisa mendapatkan pertolongan pertama apabila mengalami sakit ringan atau cedera selama kegiatan belajar mengajar.</p>
+        </div>
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/aula.jpg" alt="Aula">
+          <h3>Aula</h3>
+          <p>Aula SDN Simokerto 1 berfungsi sebagai tempat berkumpulnya siswa dan guru dalam berbagai kegiatan luar kelas</p>
+        </div>
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/kolam-ikan.jpg" alt="Kolam Ikan">
+          <h3>Kolam Ikan</h3>
+          <p>Kolam ikan di SDN Simokerto 1 Kolam dikelilingi tanaman hijau dan memberikan suasana segar dan alami di lingkungan sekolah.</p>
+        </div>
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/green-house-2.jpg" alt="Green House">
+          <h3>GreenHouse</h3>
+          <p>GreenHouse SDN Simokerto 1 merupakan bangunan yang dirancang khusus untuk menanam macam" jenis tumbuhan dengan kondisi lingkungan yang terkendali</p>
+        </div>
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/kantin-1.jpg" alt="Kantin1">
+          <h3>Kantin</h3>
+          <p>Kantin SDN Simokerto 1 Kantin ini mendukung kebutuhan gizi siswa selama istirahat dengan fasilitas yang terjaga kebersihannya.</p>
+        </div>
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/kelas.jpg" alt="Kantin2">
+          <h3>Ruang Kelas</h3>
+          <p>Setiap ruang kelas dirancang agar bisa menampung rombongan belajar dari berbagai tingkatan dengan nyaman; tidak hanya sebagai tempat duduk dan papan tulis, tetapi juga sarana pendidikan yang mendukung suasana kondusif penerangan, ventilasi, dan ruang yang cukup menjadi bagian dari kenyamanan siswa dalam belajar.</p>
+        </div>
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/koperasi.jpg" alt="Kantin2">
+          <h3>Koperasi</h3>
+          <p>koperasi SDN Simokerto 1 merupakan fasilitas yang menyediakan peralatan sekolah siswa</p>
+        </div>
+        <div class="fasilitas-item"data-aos="flip-up">
+          <img src="img/kamar-mandi.jpg" alt="Kantin2">
+          <h3>Kamar Mandi</h3>
+          <p>kamar mandi SDN Simokerto 1 merupakan fasilitas untuk kebutuhan sinatasi para siswa, guru dan karyawan dengan pembagian jenis kelamin.</p>
+        </div>
+       
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container"data-aos="fade-up">
+      
+      <!-- Logo -->
+      <div class="footer-logo">
+        <img src="img/logo.png" alt="Logo SDN Simokerto 1">
+        <h3>SDN SIMOKERTO 1</h3>
+        <p>SURABAYA</p>
+      </div>
+  
+      <!-- Menu + Kontak -->
+      <div class="footer-info">
+        <div class="footer-menu">
+          <h4>Menu Cepat</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html">Profil</a></li>
+            <li><a href="foto.html">Galeri Foto</a></li>
+            <li><a href="video.html">Galeri Video</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="footer-kontak">
+          <h4>Kontak</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Simolawang Baru I No.8,<br>     Kec. Simokerto, Surabaya,<br>    Jawa Timur 60143</p>
+          <p><i class="fas fa-phone-alt"></i> (031) 3711162</p>
+          <p><i class="fas fa-envelope"></i> sdnsimokerto.satu@gmail.com</p>
+        </div>
+      </div>
+  
+      <!-- Maps -->
+      <div class="footer-maps">
+        <h4>Lokasi Kami</h4>
+        <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.358413628015!2d112.74806647499606!3d-7.238979871254835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f911d30b37f3%3A0x1e14fa017d0f717f!2sSDN%20Simokerto%20I!5e0!3m2!1sid!2sid!4v1727858912345!5m2!1sid!2sid" 
+        width="100%" height="200" style="border:0; border-radius:8px;" 
+        allowfullscreen="" loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      
+      </div>
+  
+    </div>
+  
+    <!-- Sosmed -->
+    <div class="footer-bottom">
+      <div class="sosmed">
+        <a href="https://www.instagram.com/sdnsimokerto1/"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/results?search_query=sdn+simokerto+1"><i class="fab fa-youtube"></i></a>
+      </div>
+      <p>© 2025 SDN SIMOKERTO 1 SURABAYA. All Rights Reserved.</p>
+    </div>
+  </footer>
+  
+</body>
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 2000,   // durasi animasi (ms)
+    once: true,       // animasi hanya sekali saat muncul
+    offset: 100       // jarak sebelum animasi dimulai
+  });
+</script>
+<script>
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navMenu = document.querySelector("nav ul");
+
+  menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("show");
+  });
+</script>
+
+</html>

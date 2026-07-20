@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Sekolah - SDN SIMOKERTO 1 SURABAYA</title>
+  <!-- AOS CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ==== RESPONSIVE DESIGN ==== */
+@media (max-width: 900px) {
+  nav {
+    flex-wrap: wrap;
+    padding: 10px 20px;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: white;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+
+  nav ul li {
+    width: 100%;
+    border-top: 1px solid #eee;
+  }
+
+  nav ul li a {
+    padding: 12px 20px;
+    display: block;
+  }
+
+  .menu-toggle {
+    display: block;
+    color: #003399;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .logo img {
+    height: 50px;
+  }
+}
+
+/* ==== RESPONSIVE UNTUK FOOTER ==== */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-info {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-menu, .footer-kontak, .footer-maps {
+    width: 100%;
+  }
+
+  iframe {
+    width: 100%;
+    height: 250px;
+  }
+
+  main {
+    padding: 20px;
+  }
+}
+
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: linear-gradient(135deg,  #ffffff);
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: #fff;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:15px 60px; box-shadow:0 2px 5px rgba(0,0,0,0.1);
+      position: sticky; top:0; z-index:1000;
+    }
+    nav .logo { display:flex; align-items:center; }
+    nav .logo img { height:60px; margin-right:12px; }
+    nav .logo h1 { font-size:20px; margin:0; color:#003399; }
+    nav .logo h2 { font-size:14px; margin:0; color:#444; }
+    nav ul { list-style:none; display:flex; gap:30px; margin:0; padding:0; }
+    nav ul li { position:relative; }
+    nav ul li a { text-decoration:none; color:#000; font-weight:bold; padding:8px 12px; display:block; }
+    nav ul li a:hover { color:#003399; }
+    nav ul li ul { display:none; position:absolute; top:35px; left:0; background:#fff; padding:10px 0;
+                  box-shadow:0 4px 8px rgba(0,0,0,0.2); border-radius:6px; min-width:180px; z-index:1000; }
+    nav ul li:hover ul { display:block; }
+    nav ul li ul li a { padding:8px 20px; color:#000; }
+    nav ul li ul li a:hover { background-color:#f0f0f0; color:#003399; }
+
+    /* Section */
+    section {
+      max-width:1000px;
+      margin:0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #003399;
+    }
+
+    /* Card container */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    /* Card */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      padding: 25px 20px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .card i {
+      font-size: 40px;
+      margin-bottom: 12px;
+      color: #003399;
+    }
+    .counter {
+      font-size: 32px;
+      font-weight: bold;
+      color: #333;
+    }
+    .label {
+      margin-top: 8px;
+      font-size: 16px;
+      color: #666;
+    }
+
+    /* Card khusus profil */
+    .profile-card {
+      grid-column: 1 / -1;
+      text-align: justify;
+    }
+    .profile-card .label {
+      font-size: 17px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    /* Default: tombol tidak tampil di desktop */
+.menu-toggle {
+  display: none;
+}
+
+/* Tampilkan hanya di layar kecil */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+    font-size: 26px;
+    color: #003399;
+  }
+
+  /* Sembunyikan menu (ul) secara default di mobile */
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: white;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  }
+
+  /* Saat aktif (toggle), tampilkan */
+  nav ul.show {
+    display: flex;
+  }
+}
+
+
+    /* Footer */
+    footer {
+      background-color:#003399;
+      color:white;
+      text-align:center;
+      padding:20px 0;
+      margin-top:auto;
+    }
+    footer p { margin:0; font-size:14px; }
+
+
+  /* --- CSS FOOTER --- */
+  footer {
+    background-color: #003399;
+    color: white;
+    margin-top: 30px;
+  }
+
+  .footer-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1.5fr;
+    gap: 30px;
+    padding: 30px 50px;
+    align-items: start;
+  }
+
+  .footer-logo {
+    text-align: center;
+  }
+
+  .footer-logo img {
+    width: 150px;
+    margin-bottom: 10px;
+  }
+
+  .footer-logo h3 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .footer-logo p {
+    margin: 0;
+  }
+
+  .footer-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .footer-menu ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-menu ul li {
+    margin: 6px 0;
+  }
+
+  .footer-menu ul li a {
+    color: white;
+    text-decoration: none;
+  }
+
+  .footer-menu ul li a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-maps iframe {
+    border-radius: 8px;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .sosmed a {
+    color: white;
+    margin: 0 8px;
+    font-size: 20px;
+    text-decoration: none;
+  }
+
+  /* Responsif (biar rapi di HP) */
+  @media (max-width: 768px) {
+    .footer-container {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .footer-info {
+      flex-direction: column;
+      align-items: center;
+    }
+    .footer-menu, .footer-kontak, .footer-maps {
+      width: 100%;
+    }
+  }
+
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">
+    <img src="img/logo.png" alt="Logo Sekolah">
+    <div>
+      <h1>SDN SIMOKERTO 1</h1>
+      <h2>SURABAYA</h2>
+    </div>
+  </div>
+
+  <div class="menu-toggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  
+  <ul>
+    <li><a href="index.html">Beranda</a></li>
+    <li>
+      <a>Profil <i class="fa fa-caret-down"></i></a>
+      <ul>
+        <li><a href="vimi.html">Visi & Misi</a></li>
+        <li><a href="profil.html">Profil Sekolah</a></li>
+        <li><a href="guru.html">Guru & Karyawan</a></li>
+        <li><a href="fasilitas.html">Fasilitas</a></li>
+      </ul>
+    </li>
+    <li>
+      <a>Galeri <i class="fa fa-caret-down"></i></a>
+      <ul>
+        <li><a href="foto.html">Foto</a></li>
+        <li><a href="video.html">Video</a></li>
+      </ul>
+    </li>
+    <li><a href="kontak.html">Kontak</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section>
+    <h2>Profil Singkat</h2>
+    <div class="card-container"data-aos="fade-up">
+      <div class="card profile-card"data-aos="fade-up">
+        <div class="label"data-aos="fade-up">
+          SDN Simokerto I/134 Surabaya merupakan sekolah dasar negeri yang berkomitmen 
+          menyelenggarakan pendidikan berkualitas, berkarakter, dan berorientasi pada pengembangan potensi siswa. 
+          Dengan tenaga pendidik dan tenaga kependidikan yang profesional serta dukungan fasilitas yang memadai, 
+          sekolah ini terus berupaya mencetak generasi cerdas, disiplin, dan siap menghadapi tantangan zaman.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pendidik & Tenaga Kependidikan (2025/2026)</h2>
+    <div class="card-container"data-aos="fade-up">
+      <div class="card"data-aos="flip-up">
+        <i class="fa-solid fa-user-tie"></i>
+        <div class="counter" data-target="1">0</div>
+        <div class="label">Kepala Sekolah</div>
+      </div>
+      <div class="card"data-aos="flip-up">
+        <i class="fa-solid fa-chalkboard-user"></i>
+        <div class="counter" data-target="23">0</div>
+        <div class="label">Guru Kelas</div>
+      </div>
+      <div class="card"data-aos="flip-up">
+        <i class="fa-solid fa-book"></i>
+        <div class="counter" data-target="8">0</div>
+        <div class="label">Guru Bidang Studi</div>
+      </div>
+      <div class="card"data-aos="flip-up">
+        <i class="fa-solid fa-users"></i>
+        <div class="counter" data-target="17">0</div>
+        <div class="label">Pembina Ekstrakurikuler</div>
+      </div>
+      <div class="card"data-aos="flip-up">
+        <i class="fa-solid fa-file-alt"></i>
+        <div class="counter" data-target="2">0</div>
+        <div class="label">Tenaga Administrasi</div>
+      </div>
+      <div class="card"data-aos="flip-up">
+        <i class="fa-solid fa-broom"></i>
+        <div class="counter" data-target="3">0</div>
+        <div class="label">Petugas Kebersihan</div>
+      </div>
+      <div class="card"data-aos="flip-up">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div class="counter" data-target="1">0</div>
+        <div class="label">Petugas Keamanan</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-container"data-aos="fade-up">
+    
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Logo SDN Simokerto 1">
+      <h3>SDN SIMOKERTO 1</h3>
+      <p>SURABAYA</p>
+    </div>
+
+    <!-- Menu + Kontak -->
+    <div class="footer-info">
+      <div class="footer-menu">
+        <h4>Menu Cepat</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="foto.html">Galeri Foto</a></li>
+          <li><a href="video.html">Galeri Video</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-kontak">
+        <h4>Kontak</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Jl. Simolawang Baru I No.8,<br>     Kec. Simokerto, Surabaya,<br>    Jawa Timur 60143</p>
+        <p><i class="fas fa-phone-alt"></i> (031) 3711162</p>
+        <p><i class="fas fa-envelope"></i> sdnsimokerto.satu@gmail.com</p>
+      </div>
+    </div>
+
+    <!-- Maps -->
+    <div class="footer-maps">
+      <h4>Lokasi Kami</h4>
+      <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.358413628015!2d112.74806647499606!3d-7.238979871254835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f911d30b37f3%3A0x1e14fa017d0f717f!2sSDN%20Simokerto%20I!5e0!3m2!1sid!2sid!4v1727858912345!5m2!1sid!2sid" 
+      width="100%" height="200" style="border:0; border-radius:8px;" 
+      allowfullscreen="" loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    
+    </div>
+
+  </div>
+
+  <!-- Sosmed -->
+  <div class="footer-bottom">
+    <div class="sosmed">
+      <a href="https://www.instagram.com/sdnsimokerto1/"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.youtube.com/results?search_query=sdn+simokerto+1"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>© 2025 SDN SIMOKERTO 1 SURABAYA. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 2000,   // durasi animasi (ms)
+    once: true,       // animasi hanya sekali saat muncul
+    offset: 100       // jarak sebelum animasi dimulai
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector("nav ul");
+  
+    // Toggle menu di mobile
+    menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("show");
+    });
+  
+    // Counter animasi
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+      counter.innerText = "0";
+      const updateCounter = () => {
+        const target = +counter.getAttribute("data-target");
+        const current = +counter.innerText;
+        const increment = Math.ceil(target / 50); 
+        if (current < target) {
+          counter.innerText = current + increment;
+          setTimeout(updateCounter, 40);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCounter();
+    });
+  });
+  </script>
+  
+</body>
+</html>

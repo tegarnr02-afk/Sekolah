@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guru & Karyawan - SDN SIMOKERTO 1 SURABAYA</title>
+<!-- AOS CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  main { flex: 1; }
+
+  /* Navbar */
+  nav {
+    background-color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 15px 60px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky; top: 0; z-index: 1000;
+  }
+  nav .logo { display:flex; align-items:center; }
+  nav .logo img { height:60px; margin-right:12px; }
+  nav .logo h1 { font-size:20px; margin:0; color:#003399; }
+  nav .logo h2 { font-size:14px; margin:0; color:#444; }
+  nav ul { list-style:none; display:flex; gap:30px; margin:0; padding:0; }
+  nav ul li { position:relative; }
+  nav ul li a { text-decoration:none; color:#000; font-weight:bold; padding:8px 12px; display:block; }
+
+  nav ul li ul {
+    display:none; position:absolute; top:35px; left:0; background:#fff; padding:10px 0;
+    box-shadow:0 4px 8px rgba(0,0,0,0.2); border-radius:6px; min-width:180px; z-index:1000;
+  }
+  nav ul li:hover ul { display:block; }
+  nav ul li ul li a { padding:8px 20px; color:#000; }
+
+
+  section { max-width: 1100px; margin: 40px auto; padding: 30px 20px; }
+
+  
+
+  /* Sambutan Kepala Sekolah */
+  .sambutan-box {
+    display: flex; align-items: center; gap: 25px;
+    flex-wrap: wrap; margin-bottom: 50px;
+  }
+  .sambutan-box img {
+    width: 180px; height: 220px; object-fit: cover;
+    border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .sambutan-text { flex: 1; min-width: 250px; }
+  .sambutan-text h2 { font-size: 26px; margin-bottom: 10px; color:#003399; }
+  .sambutan-text p { font-size: 16px; line-height: 1.6; color:#444; text-align: justify; }
+
+  /* Pencarian + Filter */
+  .search-filter {
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:10px;
+    margin-bottom:30px;
+    flex-wrap: wrap;
+  }
+  .search-filter input, .search-filter select {
+    padding:10px 12px;
+    border:2px solid #ccc;
+    border-radius:8px;
+    font-size:14px;
+    outline:none;
+    transition: border-color 0.3s;
+  }
+  .search-filter input:focus, .search-filter select:focus {
+    border-color:#003399;
+  }
+  .reset-btn {
+    padding:10px 14px;
+    background:#003399;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:14px;
+    transition: background 0.3s;
+  }
+  .reset-btn:hover {
+    background:#0055cc;
+  }
+
+  /* Guru Cards */
+  h2.daftar-guru { text-align:center; font-size:28px; margin-bottom:15px; color:#003399; }
+  .guru-cards { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+  .guru-card {
+    background:#fff; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    text-align:center; padding:20px; width:220px;
+    transition: all 0.3s ease;
+    opacity:0; transform: translateY(30px);
+  
+  }
+  .guru-card img {
+    width:100%; height:200px; object-fit:cover;
+    border-radius:8px; margin-bottom:15px;
+  }
+ .guru-card {
+  background:#fff; 
+  border-radius:12px; 
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  text-align:center; 
+  padding:20px; 
+  width:220px;
+  transition: all 0.3s ease;
+  opacity:0; 
+  transform: translateY(30px);
+}
+
+.guru-card {
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  text-align:center;
+  padding:20px;
+  width:220px;
+  transition: all 0.3s ease;   /* smooth animasi */
+  opacity:0;
+  transform: translateY(30px);
+}
+
+.guru-card:hover {
+  transform: scale(1.05);  /* pop-up zoom sedikit */
+  box-shadow: 
+    0 8px 20px rgba(0,0,0,0.4),
+    0 12px 30px rgba(0,0,0,0.2); /* lebih gelap + depth */
+}
+
+
+
+.guru-card h3 {
+  margin:10px 0 5px;
+  font-size:18px;
+  color:#003399;       /* awalnya biru */
+  transition:color 0.3s ease;
+}
+
+.guru-card p {
+  margin:0;
+  color:#555;          /* awalnya abu-abu */
+  font-size:14px;
+  transition:color 0.3s ease;
+}
+
+.guru-card:hover h3 {
+  color:#000;   /* judul berubah jadi hitam */
+}
+
+.guru-card:hover p {
+  color:#000;   /* deskripsi juga hitam */
+}
+
+
+/* Hapus background berubah */
+
+
+  /* Animasi scroll reveal aktif */
+  .guru-card.reveal {
+    opacity:1; transform:translateY(0);
+    transition: all 0.6s ease;
+  }
+
+  /* Footer */
+  footer {
+    background-color:#003399;
+    color:white; text-align:center; padding:20px 0;
+  }
+  footer p { margin:0; font-size:14px; }
+
+  /* Profil Kepala Sekolah */
+.kepsek-profile {
+  text-align: center;
+  flex: 0 0 200px; /* biar ukurannya tetap */
+}
+
+.kepsek-profile img {
+  width: 180px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  margin-bottom: 12px;
+}
+
+.kepsek-profile h3 {
+  margin: 5px 0 3px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #003399;
+  transition: color 0.3s ease;
+}
+
+.kepsek-profile p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+  transition: color 0.3s ease;
+}
+
+/* Hover efek untuk konsisten dengan card guru */
+.kepsek-profile:hover h3,
+.kepsek-profile:hover p {
+  color: #000;
+}
+
+ /* Pagination */
+ .pagination {
+    margin-top: 30px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .pagination button {
+    background: #003399;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+  }
+  .pagination button:hover {
+    background: #0055cc;
+  }
+  .pagination button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+
+  /* Animasi halaman */
+  .guru-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+  }
+  .guru-cards.fade-out {
+    opacity: 0;
+  }
+  .guru-cards.fade-in {
+    opacity: 1;
+  }
+
+  #pageNumbers {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.page-btn {
+  background: #f0f0f0;
+  color: #003399;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.page-btn:hover {
+  background: #003399;
+  color: #fff;
+}
+.page-btn.active {
+  background: #003399;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Default: tombol tidak tampil di desktop */
+.menu-toggle {
+  display: none;
+}
+
+/* Tampilkan hanya di layar kecil */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+    font-size: 26px;
+    color: #003399;
+  }
+
+  /* Sembunyikan menu (ul) secara default di mobile */
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: white;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  }
+
+  /* Saat aktif (toggle), tampilkan */
+  nav ul.show {
+    display: flex;
+  }
+}
+/* Footer */
+footer {
+  background-color: #003399;
+  color: white;
+  margin-top: 30px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr; /* logo | menu+kontak | maps */
+  gap: 30px;
+  padding: 30px 50px;
+  align-items: start;
+}
+
+/* Logo */
+.footer-logo {
+  text-align: center;
+}
+.footer-logo img {
+  width: 150px;
+  margin-bottom: 10px;
+}
+.footer-logo h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.footer-logo p {
+  margin: 0;
+}
+
+/* Menu & kontak */
+.footer-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+.footer-menu ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-menu ul li {
+  margin: 6px 0;
+}
+.footer-menu ul li a {
+  color: white;
+  text-decoration: none;
+}
+.footer-menu ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Maps */
+.footer-maps iframe {
+  border-radius: 8px;
+  width: 100%;
+  height: 200px;
+}
+
+/* Sosmed */
+.footer-bottom {
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+}
+.sosmed a {
+  color: white;
+  margin: 0 8px;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+/* --- Responsif (Mobile Friendly) --- */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr; /* jadi 1 kolom */
+    text-align: center;
+    padding: 20px;
+  }
+
+  .footer-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .footer-menu ul {
+    padding: 0;
+  }
+
+  .footer-maps iframe {
+    height: 220px;
+  }
+
+  .footer-bottom {
+    font-size: 13px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">
+    <img src="img/logo.png" alt="Logo Sekolah">
+    <div>
+      <h1>SDN SIMOKERTO 1</h1>
+      <h2>SURABAYA</h2>
+    </div>
+  </div>
+  <div class="menu-toggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  <ul>
+    <li><a href="index.html">Beranda</a></li>
+    <li>
+      <a>Profil <i class="fa fa-caret-down"></i></a>
+      <ul>
+        <li><a href="vimi.html">Visi & Misi</a></li>
+        <li><a href="profil.html">Profil Sekolah</a></li>
+        <li><a href="guru.html">Guru & Karyawan</a></li>
+        <li><a href="fasilitas.html">Fasilitas</a></li>
+      </ul>
+    </li>
+    <li>
+      <a>Galeri <i class="fa fa-caret-down"></i></a>
+      <ul>
+        <li><a href="foto.html">Foto</a></li>
+        <li><a href="video.html">Video</a></li>
+      </ul>
+    </li>
+    <li><a href="kontak.html">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- Konten Utama -->
+<main>
+  <section>
+    <!-- Sambutan -->
+    <!-- Sambutan -->
+<div class="sambutan-box"data-aos="fade-up">
+  <div class="kepsek-profile reveal">
+    <img src="img/guru/kepala.png" alt="Kepala Sekolah">
+    <h3>Sjam Lahardo, S.Pd., M.MPd    </h3> <br>
+    <p> NIP. 196909291993031012 </p>
+    <p>Kepala Sekolah</p>
+  </div>
+  <div class="sambutan-text reveal">
+    <h2>Sambutan Kepala Sekolah</h2>
+    <p>
+      Assalamu’alaikum warahmatullahi wabarakatuh.<br><br>
+      Selamat datang di SDN SIMOKERTO 1 Surabaya. Kami berkomitmen membimbing siswa menjadi
+      generasi unggul, berprestasi, berkarakter, serta peduli lingkungan dan sesama.
+      Mari bersama-sama membangun pendidikan yang berkualitas demi masa depan bangsa.
+    </p>
+  </div>
+</div>
+
+
+    <!-- Daftar Guru -->
+    <h2 class="daftar-guru">Daftar Guru & Karyawan</h2>
+<div class="search-filter"data-aos="fade-up">
+  <input type="text" id="searchInput" placeholder="Cari Guru atau Jabatan...">
+  <select id="filterKategori">
+    <option value="semua">Semua</option>
+    <option value="guru kelas">Guru Kelas</option>
+    <option value="guru mapel">Guru Mapel</option>
+    <option value="karyawan">Karyawan</option>
+  </select>
+  <button class="reset-btn" id="resetBtn">Reset</button>
+</div>
+    <div class="guru-cards" id="guruCards"data-aos="fade-up">
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/pak-yanto.png" alt="Guru 1">
+        <h3>Harijanto S.Pd.</h3>
+        <p>Kelas 1 Flamboyan <br> Kelas 2 Mangga</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/bu-novi.png" alt="Guru 2">
+        <h3>Dwi Noviana S.Pd.</h3>
+        <p>Kelas 1 Dahlia <br> Kelas 2 Durian</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/bu-wahyu.png" alt="Guru 3">
+        <h3>Wahyuningsih S.Pd.</h3>
+        <p>Kelas 1 Akasia <br> Kelas 2 Apel</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/bu-astuti.png" alt="Guru 4">
+        <h3>Sri Astuti S.Pd. </h3>
+        <p>Kelas 1 Bougenville <br> Kelas 2 Anggur</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/mahmudah.png" alt="Guru 5">
+        <h3>Siti Mahmudah S.Pd. </h3>
+        <p>Kelas 3 Diponegoro</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/bu-nurul.png" alt="Guru 6">
+        <h3>Nurul Inayah S.Pd. </h3>
+        <p>Kelas 3 Dewi Sartika</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/bu-yanti.png" alt="Guru 7">
+        <h3>Yanti Setiawati S.Pd. </h3>
+        <p>Kelas 3 Cut Nyak Dien</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/bu-sri.png" alt="Guru 8">
+        <h3>Sri Lestari S.Pd. </h3>
+        <p>Kelas 3 Pattimura</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/bu-anies.png" alt="Guru 9">
+        <h3>Anies Suryaningtyas S.Pd. </h3>
+        <p>Kelas 3 Hasanuddin</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/pak-lukman.png" alt="Guru 10">
+        <h3>Lukman Hakim S.Pd. </h3>
+        <p>Kelas 4 Kalimantan</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/p-husni.png" alt="Guru 11">
+        <h3>Mochammad Husni Trioktarijanto S.Pd. </h3>
+        <p>Kelas 4 Jawa</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/lilik.png" alt="Guru 12">
+        <h3>Lilik Minarsih S.Pd. </h3>
+        <p>Kelas 4 Bali</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/bu-anita.png" alt="Guru 13">
+        <h3>Anita sari S.Pd. </h3>
+        <p>Kelas 4 Sulawesi</p>
+      </div>
+      <div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/u-rini.png" alt="Guru 14">
+        <h3>Tjahjo Rini M.Pd. </h3>
+        <p>Kelas 4 Sumatera</p>
+      </div><div class="guru-card" data-kategori="guru kelas">
+        <img src="img/guru/b-supiati.png" alt="Guru 15">
+        <h3>Supiati S.Pd. </h3>
+        <p>Kelas 5 Kijang</p>
+      </div>
+    <div class="guru-card" data-kategori="guru kelas">
+      <img src="img/guru/pak-indra.png" alt="Guru 16">
+      <h3>Dwian Indra Prasetya S.Pd. </h3>
+      <p>Kelas 5 Cendrawasih</p>
+    </div>
+    <div class="guru-card" data-kategori="guru kelas">
+      <img src="img/guru/bu-reza.png" alt="Guru 17">
+      <h3>Reza Nurachmah Yunia S.Pd. </h3>
+      <p>Kelas 5 Elang</p>
+    </div>
+    <div class="guru-card" data-kategori="guru kelas">
+      <img src="img/guru/b-sri-rahayu.png" alt="Guru 18">
+      <h3>Sri Rahayu S.Pd. </h3>
+      <p>Kelas 5 Arwana</p>
+    </div>
+    <div class="guru-card" data-kategori="guru kelas">
+      <img src="img/guru/bu-indah.png" alt="Guru 19">
+      <h3>Indah chahayuningsih S.Pd. </h3>
+      <p>Kelas 5 Kancil</p>
+    </div>
+    <div class="guru-card" data-kategori="guru kelas">
+      <img src="img/guru/b-siti-saropah.png" alt="Guru 20">
+      <h3>Siti Saropah M.M. </h3>
+      <p>Kelas 6 Matahari</p>
+    </div>
+    <div class="guru-card" data-kategori="guru kelas">
+      <img src="img/guru/b-ary.png" alt="Guru 21">
+      <h3>Ary Sulistiyowati S.Pd. </h3>
+      <p>Kelas 6 Bimasakti</p>
+    </div>
+    <div class="guru-card" data-kategori="guru kelas">
+      <img src="img/guru/b-riniwati.png" alt="Guru 22">
+      <h3>Riniwati S.Pd. </h3>
+      <p>Kelas 6 Andromeda</p>
+    </div>
+    <div class="guru-card" data-kategori="guru kelas">
+      <img src="img/guru/b-lianawati.png" alt="Guru 23">
+      <h3>Lianawati S.Pd. </h3>
+      <p>Kelas 6 Merkurius</p>
+    </div>
+    <div class="guru-card" data-kategori="guru mapel">
+      <img src="img/guru/p-khlois.png" alt="Guru 24">
+      <h3>M. Nur Kholis S.Pd.I </h3>
+      <p>PAI Kelas 3 dan Kelas 6</p>
+    </div>
+    <div class="guru-card" data-kategori="guru mapel">
+      <img src="img/guru/p-agus.png" alt="Guru 25">
+      <h3>M. Agus Salim S.Pd.I </h3>
+      <p>PAI Kelas 2 dan Kelas 5</p>
+    </div>
+    <div class="guru-card" data-kategori="guru mapel">
+      <img src="img/guru/b-efriyanti.png" alt="Guru 26">
+      <h3>Efriyanti S.Pd.I </h3>
+      <p>PAI Kelas 1 dan Kelas 4</p>
+    </div>
+    <div class="guru-card" data-kategori="guru mapel">
+      <img src="img/guru/b-megarini.png" alt="Guru 27">
+      <h3>RR. Megarini Dwi Oentari S.Pd.K </h3>
+      <p>Guru Agama Kristen</p>
+    </div>
+    <div class="guru-card" data-kategori="guru mapel">
+      <img src="img/guru/p-andik.png" alt="Guru 28">
+      <h3>Moh. Andik Surohudin S.OR </h3>
+      <p>PJOK Kelas 3 dan Kelas 6 </p>
+    </div>
+    <div class="guru-card" data-kategori="guru mapel">
+      <img src="img/guru/p-candra.png" alt="Guru 29">
+      <h3>Chandra Wahyu Harijaya S.Pd </h3>
+      <p>PJOK Kelas 2 dan Kelas 5 </p>
+    </div>
+    <div class="guru-card" data-kategori="guru mapel">
+      <img src="img/guru/b-mega.png" alt="Guru 30">
+      <h3>Mega lestari S.Pd </h3>
+      <p>PJOK Kelas 1 dan Kelas 4 </p>
+    </div>
+    <div class="guru-card" data-kategori="guru mapel">
+      <img src="img/guru/mis-hani.png" alt="Guru 31">
+      <h3>Maharini Islami Nastiti S.Pd </h3>
+      <p>B. Inggris Kelas 3-6 </p>
+    </div>
+      <div class="guru-card" data-kategori="karyawan">
+        <img src="img/guru/pak-uki.png" alt="Karyawan 1">
+        <h3>Achmad Dasuki Mochamad Putera S.E</h3>
+        <p>Tenaga Administrasi</p>
+      </div>
+  
+    <div class="guru-card" data-kategori="karyawan">
+      <img src="img/guru/b-dian-1.png" alt="Karyawan 2">
+      <h3>Dian Mandasari S.E</h3>
+      <p>Tenaga Administrasi</p>
+    </div>
+    <div class="guru-card" data-kategori="karyawan">
+      <img src="img/guru/pak-puput.png" alt="Karyawan 3">
+      <h3>Dwi Agus Saputro S.Pd.</h3>
+      <p>Penjaga Sekolah dan Petugas Kebersihan</p>
+    </div>
+    <div class="guru-card" data-kategori="karyawan">
+      <img src="img/guru/p-sriyadi.png" alt="Karyawan 4">
+      <h3>Sriyadi</h3>
+      <p>Penjaga Sekolah dan Petugas Kebersihan</p>
+    </div>
+    <div class="guru-card" data-kategori="karyawan">
+      <img src="img/guru/b-jamilatun.png" alt="Karyawan 5">
+      <h3>Jamilatun</h3>
+      <p>Petugas Kebersihan</p>
+    </div>
+    <div class="guru-card" data-kategori="karyawan">
+      <img src="img/guru/b-wenny.png" alt="Karyawan 6">
+      <h3>Wenny Ismanawati</h3>
+      <p>Petugas Kebersihan</p>
+    </div>
+
+    </div>
+  
+    <div class="pagination">
+      <button id="prevBtn">Prev</button>
+      <div id="pageNumbers"></div>
+      <button id="nextBtn">Next</button>
+    </div>
+    
+  </section>
+</main>
+
+<footer>
+  <div class="footer-container"data-aos="fade-up">
+    
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Logo SDN Simokerto 1">
+      <h3>SDN SIMOKERTO 1</h3>
+      <p>SURABAYA</p>
+    </div>
+
+    <!-- Menu + Kontak -->
+    <div class="footer-info">
+      <div class="footer-menu">
+        <h4>Menu Cepat</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="foto.html">Galeri Foto</a></li>
+          <li><a href="video.html">Galeri Video</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-kontak">
+        <h4>Kontak</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Jl. Simolawang Baru I No.8,<br>     Kec. Simokerto, Surabaya,<br>    Jawa Timur 60143</p>
+        <p><i class="fas fa-phone-alt"></i> (031) 3711162</p>
+        <p><i class="fas fa-envelope"></i> sdnsimokerto.satu@gmail.com</p>
+      </div>
+    </div>
+
+    <!-- Maps -->
+    <div class="footer-maps">
+      <h4>Lokasi Kami</h4>
+      <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.358413628015!2d112.74806647499606!3d-7.238979871254835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f911d30b37f3%3A0x1e14fa017d0f717f!2sSDN%20Simokerto%20I!5e0!3m2!1sid!2sid!4v1727858912345!5m2!1sid!2sid" 
+      width="100%" height="200" style="border:0; border-radius:8px;" 
+      allowfullscreen="" loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    
+    </div>
+
+  </div>
+
+  <!-- Sosmed -->
+  <div class="footer-bottom">
+    <div class="sosmed">
+      <a href="https://www.instagram.com/sdnsimokerto1/"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.youtube.com/results?search_query=sdn+simokerto+1"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>© 2025 SDN SIMOKERTO 1 SURABAYA. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 2000,   // durasi animasi (ms)
+    once: true,       // animasi hanya sekali saat muncul
+    offset: 100       // jarak sebelum animasi dimulai
+  });
+</script>
+
+
+<script>
+
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navMenu = document.querySelector("nav ul");
+
+  menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("show");
+  });
+
+
+const guruCards = document.querySelectorAll(".guru-card");
+const cardsContainer = document.getElementById("guruCards");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const pageNumbersContainer = document.getElementById("pageNumbers");
+
+let currentPage = 1;
+const cardsPerPage = 8;
+const totalPages = Math.ceil(guruCards.length / cardsPerPage);
+
+function renderPageNumbers() {
+  pageNumbersContainer.innerHTML = "";
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement("button");
+    btn.textContent = i;
+    btn.classList.add("page-btn");
+    if (i === currentPage) btn.classList.add("active");
+    btn.addEventListener("click", () => changePage(i));
+    pageNumbersContainer.appendChild(btn);
+  }
+}
+
+function showPage(page) {
+  guruCards.forEach((card, index) => {
+    card.style.display = "none";
+    if (index >= (page - 1) * cardsPerPage && index < page * cardsPerPage) {
+      card.style.display = "block";
+    }
+  });
+
+  prevBtn.disabled = page === 1;
+  nextBtn.disabled = page === totalPages;
+  renderPageNumbers();
+}
+
+function changePage(newPage) {
+  cardsContainer.classList.add("fade-out");
+  setTimeout(() => {
+    currentPage = newPage;
+    showPage(currentPage);
+    cardsContainer.classList.remove("fade-out");
+    cardsContainer.classList.add("fade-in");
+    setTimeout(() => cardsContainer.classList.remove("fade-in"), 500);
+  }, 300);
+}
+
+prevBtn.addEventListener("click", () => {
+  if (currentPage > 1) changePage(currentPage - 1);
+});
+nextBtn.addEventListener("click", () => {
+  if (currentPage < totalPages) changePage(currentPage + 1);
+});
+
+// tampilkan halaman pertama saat load
+showPage(currentPage);
+
+  // tampilkan halaman pertama saat load
+  showPage(currentPage);
+  // Pencarian + Filter
+  const searchInput = document.getElementById("searchInput");
+  const filterKategori = document.getElementById("filterKategori");
+  const resetBtn = document.getElementById("resetBtn");
+ 
+
+  function filterGuru() {
+    const keyword = searchInput.value.toLowerCase();
+    const kategori = filterKategori.value;
+    guruCards.forEach(card => {
+      const name = card.querySelector("h3").textContent.toLowerCase();
+      const role = card.querySelector("p").textContent.toLowerCase();
+      const cardKategori = card.getAttribute("data-kategori");
+
+      const matchKeyword = name.includes(keyword) || role.includes(keyword);
+      const matchKategori = (kategori === "semua" || cardKategori === kategori);
+
+      if (matchKeyword && matchKategori) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  }
+
+  searchInput.addEventListener("keyup", filterGuru);
+  filterKategori.addEventListener("change", filterGuru);
+
+  // Reset filter
+  resetBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    filterKategori.value = "semua";
+    filterGuru();
+  });
+
+  // Scroll reveal animasi
+  function revealOnScroll() {
+    const elements = document.querySelectorAll(".guru-card");
+    const windowHeight = window.innerHeight;
+    elements.forEach(el => {
+      const elementTop = el.getBoundingClientRect().top;
+      if (elementTop < windowHeight - 50) {
+        el.classList.add("reveal");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", revealOnScroll);
+  window.addEventListener("load", revealOnScroll);
+</script>
+
+</body>
+</html>

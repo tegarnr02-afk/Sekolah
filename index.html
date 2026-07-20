@@ -1,0 +1,1060 @@
+  <!DOCTYPE html>
+  <html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDN SIMOKERTO 1 SURABAYA</title>
+    <!-- AOS CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      
+      /* --- RESPONSIVE UNTUK NAVBAR & LAYOUT --- */
+@media (max-width: 900px) {
+  nav {
+    flex-wrap: wrap;
+    padding: 10px 20px;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: white;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: left;
+    border-top: 1px solid #eee;
+  }
+
+  nav ul li a {
+    padding: 12px 20px;
+    display: block;
+  }
+
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+    color: #003399;
+    font-size: 24px;
+  }
+
+  nav .logo h1 {
+    font-size: 18px;
+  }
+  nav .logo h2 {
+    font-size: 12px;
+  }
+}
+
+/* --- RESPONSIVE SECTION --- */
+@media (max-width: 768px) {
+  .profil-container {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .fasilitas-container,
+  .ekstra-container {
+    grid-template-columns: 1fr;
+  }
+
+  .carousel-slide {
+    flex: 0 0 100%;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  footer .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-info {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-menu, .footer-kontak, .footer-maps {
+    width: 100%;
+  }
+}
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+      /* Navbar */
+    nav {
+      background-color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 60px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav .logo { display:flex; align-items:center; }
+    nav .logo img { height:60px; margin-right:12px; }
+    nav .logo h1 { font-size:20px; margin:0; color:#003399; }
+    nav .logo h2 { font-size:14px; margin:0; color:#444; }
+
+    nav ul { list-style:none; display:flex; gap:30px; margin:0; padding:0; position:relative; }
+    nav ul li { position:relative; }
+    nav ul li a {
+      text-decoration:none;
+      color:#000;
+      font-weight:bold;
+      padding:8px 12px;
+      display:block;
+      cursor:pointer; /* pointer untuk dropdown */
+    }
+    nav ul li a:hover { color:#003399; }
+
+    /* Dropdown */
+    nav ul li ul {
+      display:none;
+      position:absolute;
+      top:35px;
+      left:0;
+      background:#fff;
+      padding:10px 0;
+      box-shadow:0 4px 8px rgba(0,0,0,0.2);
+      border-radius:6px;
+      min-width:180px;
+      z-index:1000;
+    }
+    nav ul li:hover ul { display:block; }
+    nav ul li ul li a { padding:8px 20px; color:#000; }
+    nav ul li ul li a:hover { background-color:#f0f0f0; color:#003399; }
+      /* Hero Section */
+    /* Hero Section */
+  .hero {
+    position: relative;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    height: 400px; /* tinggi hero */
+  }
+  .hero img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+  .hero img.active {
+    opacity: 1;
+    z-index: 1;
+  }
+  .hero-text {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px 25px;
+    border-radius: 8px;
+    z-index: 2;
+  }
+
+      /* Fasilitas Section */
+      .fasilitas {
+        background-color: #003399;
+        color: white;
+        padding: 60px 40px;
+        text-align: center;
+      }
+      .fasilitas h2 {
+        font-size: 28px;
+        margin-bottom: 30px;
+      }
+      .fasilitas-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .fasilitas-item {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 25px;
+        border-radius: 12px;
+        transition: transform 0.3s, background 0.3s;
+      }
+      .fasilitas-item:hover {
+        transform: translateY(-8px) scale(1.03);
+        background: rgba(255, 255, 255, 0.25);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      }
+      .fasilitas-item i {
+        font-size: 40px;
+        margin-bottom: 15px;
+        color: #ffd700; /* emas biar kontras */
+      }
+      .fasilitas-item h3 {
+        margin: 10px 0 8px;
+        font-size: 20px;
+      }
+      .fasilitas-item p {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      /* Ekstrakurikuler Section */
+  .ekstra {
+    background-color: #fff;
+    color: #333;
+    padding: 60px 40px;
+    text-align: center;
+  }
+  .ekstra h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #003399;
+  }
+  .ekstra-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .ekstra-item {
+    background: #f5f5f5;
+    padding: 25px;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .ekstra-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .ekstra-item i {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #003399;
+  }
+  .ekstra-item h3 {
+    margin: 10px 0 8px;
+    font-size: 20px;
+    color: #111;
+  }
+  .ekstra-item p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Tombol Navigasi */
+  .prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    font-size: 28px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 3;
+    transition: background 0.3s;
+  }
+  .prev-btn:hover, .next-btn:hover {
+    background: rgba(0,0,0,0.8);
+  }
+  .prev-btn {
+    left: 20px;
+  }
+  .next-btn {
+    right: 20px;
+  }
+
+  .btn-lihat,
+  .galeri-foto .btn-lihat
+   {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 24px;
+    background-color: #fff;
+    color: #003399;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-lihat:hover {
+    background-color: #003399;
+    color: #fff;
+    transform: translateY(-3px);
+  }
+
+  .fasilitas-item, .ekstra-item {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .fasilitas-item img, .ekstra-item img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+  }
+  .fasilitas-item h3, .ekstra-item h3 {
+    margin: 15px 0 10px;
+    font-size: 18px;
+    color: #003399;
+  }
+  .fasilitas-item p, .ekstra-item p {
+    font-size: 14px;
+    padding: 0 15px 20px;
+    color: #333;
+    line-height: 1.5;
+  }
+  .fasilitas-item:hover, .ekstra-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  }
+
+
+  .fasilitas-item:hover, .ekstra-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    background-color: #003399;
+  }
+
+  .fasilitas-item:hover h3,
+  .fasilitas-item:hover p,
+  .ekstra-item:hover h3,
+  .ekstra-item:hover p {
+    color: #fff;
+  }
+
+  /* Profil Section */
+.profil {
+  background: #fff; /* putih */
+  color: #333;
+  padding: 60px 40px;
+}
+
+.profil-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.profil-img {
+  flex: 1;
+  text-align: center;
+}
+
+.profil-img img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.profil-text {
+  flex: 1;
+}
+
+.profil-text h2 {
+  font-size: 28px;
+  color: #003399;
+  margin-bottom: 20px;
+}
+
+.profil-text p {
+  line-height: 1.8;
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+/* khusus tombol di Profil dan Ekstra */
+.profil .btn-lihat,
+.ekstra .btn-lihat,
+.galeri-foto .btn-lihat,
+.galeri-video .btn-lihat {
+  background-color: #003399; /* biru */
+  color: #fff;
+}
+
+.profil .btn-lihat:hover,
+.ekstra .btn-lihat:hover,
+.galeri-foto .btn-lihat:hover,
+.galeri-video .btn-lihat:hover {
+  background-color: #fff;   /* hover putih */
+  color: #003399;
+  transform: translateY(-3px);
+}
+
+/* gambar di section profil & ekstra */
+.profil img{
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border-radius: 12px;
+}
+
+/* efek pop up saat hover */
+.profil img:hover{
+  transform: scale(1.05); /* sedikit membesar */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25); /* bayangan halus */
+}
+
+
+.galeri-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 20px;
+    text-align: center;
+  }
+  .galeri-section h2 {
+    font-size: 32px;
+    color: #003399;
+    margin-bottom: 10px;
+  }
+  .galeri-section .subtitle {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 40px;
+  }
+
+  .galeri-section {
+    max-width: 1000px; /* batas lebar biar sama dengan video */
+    margin: 0 auto;    /* biar center */
+    text-align: center;
+  }
+
+  .carousel-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+  }
+
+  .carousel-slide {
+    flex: 0 0 calc(33.33% - 10px); /* 3 sejajar */
+    margin: 5px;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: 200px; /* sama dengan tinggi video embed */
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+  }
+
+  .prev { left: 10px; }
+  .next { right: 10px; }
+
+  
+  /* Video grid */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+  .video-grid iframe {
+    width: 100%;
+    height: 200px; /* disamakan dengan foto */
+    border-radius: 10px;
+  }
+
+  /* Section Berita */
+.berita {
+  background-color: #003399; 
+  color: #333;
+}
+.berita h2 {
+  color: #fff;
+}
+.berita .fasilitas-item:hover {
+  background-color: #003399;
+}
+.berita .fasilitas-item:hover h3,
+.berita .fasilitas-item:hover p {
+  color: #fff;
+}
+
+ 
+
+  @media(max-width: 992px) {
+    .video-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media(max-width: 600px) {
+    .video-grid {
+      grid-template-columns: 1fr;
+    }
+    .carousel-track img {
+      width: 160px;
+      height: 120px;
+    }
+  }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profil-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .profil-text {
+    text-align: center;
+  }
+}
+
+/* Default: tombol tidak tampil di desktop */
+.menu-toggle {
+  display: none;
+}
+
+/* Tampilkan hanya di layar kecil */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+    font-size: 26px;
+    color: #003399;
+  }
+
+  /* Sembunyikan menu (ul) secara default di mobile */
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: white;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  }
+
+  /* Saat aktif (toggle), tampilkan */
+  nav ul.show {
+    display: flex;
+  }
+}
+
+
+    </style>
+  </head>
+  <body>
+
+    <nav>
+      <div class="logo">
+        <img src="img/logo.png" alt="Logo Sekolah">
+        <div>
+          <h1>SDN SIMOKERTO 1</h1>
+          <h2>SURABAYA</h2>
+        </div>
+      </div>
+      
+      <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li>
+          <a>Profil <i class="fa fa-caret-down"></i></a>
+          <ul>
+            <li><a href="vimi.html">Visi & Misi</a></li>
+            <li><a href="profil.html">Profil Sekolah</a></li>
+            <li><a href="guru.html">Guru & Karyawan</a></li>
+            <li><a href="fasilitas.html">Fasilitas</a></li>
+          </ul>
+        </li>
+        <li>
+          <a>Galeri <i class="fa fa-caret-down"></i></a>
+          <ul>
+            <li><a href="foto.html">Foto</a></li>
+            <li><a href="video.html">Video</a></li>
+          </ul>
+        </li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+    
+
+    <!-- Hero Section -->
+  <div class="hero"data-aos="zoom-in">
+    <img src="img/guru.jpg" alt="Foto 1" class="active">
+    <img src="img/lapangan.jpg" alt="Foto 2">
+    <img src="img/perpustakaan.png" alt="Foto 3">
+
+    <!-- Tombol Back & Next -->
+    <button class="prev-btn">&#10094;</button>
+    <button class="next-btn">&#10095;</button>
+  </div>
+
+  <!-- Profil Sekolah Section -->
+<section class="profil" data-aos="fade-up">
+  <div class="profil-container">
+    <div class="profil-img">
+      <img src="img/gerbang-depan-sklh.png" alt="Foto SDN Simokerto 1">
+    </div>
+    <div class="profil-text">
+      <h2>Profil Sekolah</h2>
+      <p>
+        SDN Simokerto 1 Surabaya merupakan sekolah dasar negeri yang berkomitmen
+        mencetak generasi cerdas, mandiri, dan berkarakter.
+      </p>
+      <p>
+        Dengan fasilitas lengkap, tenaga pendidik berpengalaman, dan lingkungan belajar
+        yang nyaman, sekolah ini terus berupaya menjadi lembaga pendidikan yang unggul
+        dalam bidang akademik maupun non-akademik.
+      </p>
+      <a href="profil.html" class="btn-lihat">Lihat Selengkapnya</a>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Fasilitas Section -->
+  <section class="fasilitas"data-aos="fade-up">
+    <h2>Fasilitas Sekolah</h2>
+    <div class="fasilitas-container" data-aos="flip-up">
+      <div class="fasilitas-item"data-aos="flip-up">
+        <img src="img/perpustakaan.png" alt="Perpustakaan">
+        <h3>Perpustakaan</h3>
+        <p>Perpustakaan SDN Simokerto 1 adalah ruang belajar yang nyaman dan inspiratif, dengan koleksi buku beragam serta sudut baca yang mendukung literasi mandiri maupun kelompok.</p>
+      </div>
+      <div class="fasilitas-item"data-aos="flip-up">
+        <img src="img/lab.jpg" alt="Laboratorium">
+        <h3>Lab Komputer</h3>
+        <p>Lab komputer di SDN Simokerto 1 Fasilitas ini melengkapi berbagai sarana lainnya di sekolah dan mendukung keterampilan siswa dalam penggunaan perangkat lunak dasar serta pengenalan alat-alat komputer.</p>
+      </div>
+      <div class="fasilitas-item"data-aos="flip-up">
+        <img src="img/lapangan.jpg" alt="Lapangan Olahraga">
+        <h3>Lapangan Olahraga</h3>
+        <p>Di tengah area SDN Simokerto 1 Surabaya Lapangan ini bukan hanya berfungsi sebagai ruang olah raga, tetapi juga sebagai arena aktifitas siswa: untuk bermain bola, senam pagi, kegiatan ekstrakurikuler, dan upacara bendera.</p>
+      </div>
+      <div class="fasilitas-item"data-aos="flip-up">
+        <img src="img/uks.jpg" alt="UKS">
+        <h3>UKS</h3>
+        <p>Ruang UKS ini menyediakan tempat di mana siswa bisa mendapatkan pertolongan pertama apabila mengalami sakit ringan atau cedera selama kegiatan belajar mengajar.</p>
+      </div>
+    </div>
+    <a href="fasilitas.html" class="btn-lihat">Lihat Selengkapnya</a>
+  </section>
+
+  <!-- Ekstrakurikuler Section -->
+  <section class="ekstra"data-aos="fade-up">
+    <h2>Ekstrakurikuler</h2>
+    <div class="ekstra-container"data-aos="flip-up">
+      <div class="ekstra-item"data-aos="flip-up">
+        <img src="img/ekstra/futsal.jpg" alt="Futsal">
+        <h3>Futsal</h3>
+        <p>Melatih kekompakan tim sekaligus menjaga kebugaran siswa.</p>
+      </div>
+      <div class="ekstra-item"data-aos="flip-up">
+        <img src="img/ekstra/ekstra-silat.jpg" alt="Silat">
+        <h3>Silat</h3>
+        <p>Mengembangkan bakat seni musik melalui band dan paduan suara.</p>
+      </div>
+      <div class="ekstra-item"data-aos="flip-up">
+        <img src="img/ekstra/ekstra-basket.jpg" alt="Basket">
+        <h3>Basket</h3>
+        <p>Mengasah kreativitas siswa dalam seni lukis, kriya, dan kerajinan tangan.</p>
+      </div>
+      <div class="ekstra-item"data-aos="flip-up">
+        <img src="img/ekstra/ekstra-pramuka.jpg" alt="Pramuka">
+        <h3>Pramuka</h3>
+        <p>Ekstrakurikuler modern untuk melatih logika, kreativitas, dan teknologi.</p>
+      </div>
+    </div>
+    <a href="ekstra.html" class="btn-lihat">Lihat Selengkapnya</a>
+  </section>
+
+<!-- Berita Section -->
+<section class="fasilitas berita"data-aos="fade-up">
+  <h2>Berita Terkini</h2>
+  <div class="fasilitas-container">
+    
+    <!-- Berita 1 -->
+<div class="fasilitas-item"data-aos="flip-up">
+  <img src="img/juara.png" >
+  <h3>5 Sekolah Negeri Raih Anugerah Sekolah Adiwiyata tahun 2019</h3>
+  <p>Peringkat 1 tingkat SD diraih SDN Simokerto I, peringkat 2 SD Lukman Al Hakim, dan peringkat tiga diraih SDN Ngagel I. </p>
+  <a href="https://dispendik.surabaya.go.id/5-sekolah-negeri-raih-anugerah-sekolah-adiwiyata-tahun-2020/?utm_source=chatgpt.com" 
+     target="_blank" class="btn-lihat">Lihat Selengkapnya</a>
+</div>
+
+
+    <!-- Berita 2 -->
+    <div class="fasilitas-item"data-aos="flip-up">
+      <img src="img/baris.png" alt="baris">
+      <h3>Lomba Baris Berbaris Kreasi</h3>
+      <p>Kompetisi Seleksi Lomba Baris Berbaris Kreasi Siswa SD Se Kecamatan Simokerto Surabaya</p>
+      <a href="https://www.sidikpolisinews.id/kompetisi-seleksi-lomba-baris-berbaris-kreasi-siswa-sd-se-kecamatan-simokerto-surabaya/?utm_source=chatgpt.com" target="_blank" class="btn-lihat">Lihat Selengkapnya</a>
+    </div>
+
+    <!-- Berita 3 -->
+    <div class="fasilitas-item"data-aos="flip-up">
+      <img src="img/adiwiyata.png" alt="Penghargaan Adiwiyata">
+      <h3>Penghargaan Adiwiyata 2024</h3>
+      <p>SDN Simokerto I/134 meraih penghargaan Adiwiyata Nasional 2024 sebagai sekolah peduli lingkungan dan berbudaya sehat.</p>
+      <a href="https://www.rmoljatim.id/terbanyak-se-indonesia-20-sekolah-sd-smp-di-surabaya-sabet-penghargaan-adiwiyata-nasional-dan-mandiri-2024" target="_blank" class="btn-lihat">Lihat Selengkapnya</a>
+    </div>
+
+  </div>
+</section>
+
+  
+
+<!-- Section Galeri -->
+<section class="galeri-section"data-aos="fade-up">
+  <h2>Galeri Sekolah</h2>
+
+<!-- Galeri Foto -->
+<div class="galeri-foto"data-aos="flip-up">
+  <h3>Foto Kegiatan</h3>
+  <div class="carousel-container"data-aos="flip-up">
+    <div class="carousel-track">
+      <div class="carousel-slide">
+        <img src="img/acara/maulid1.jpg" alt="Kegiatan 1">
+      </div>
+      <div class="carousel-slide">
+        <img src="img/acara/pisah1.jpg" alt="Kegiatan 2">
+      </div>
+      <div class="carousel-slide">
+        <img src="img/acara/lomba1.jpg" alt="Kegiatan 3">
+      </div>
+      <div class="carousel-slide">
+        <img src="img/acara/pramuka1.jpg" alt="Kegiatan 3">
+      </div>
+    </div>
+    <button class="carousel-btn prev">&#10094;</button>
+    <button class="carousel-btn next">&#10095;</button>
+  </div>
+  <a href="foto.html" class="btn-lihat">Lihat Selengkapnya</a>
+</div>
+
+
+  <!-- Galeri Video -->
+  <div class="galeri-video"data-aos="fade-up">
+    <h3>Video Kegiatan</h3>
+    <div class="video-grid"data-aos="flip-up">
+      <iframe src="https://youtube.com/embed/EJvTlVEBPz4" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/j7346XFnEXE" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/l028M6vt5hM" allowfullscreen></iframe>
+    </div>
+  
+      <a href="video.html" class="btn-lihat">Lihat Selengkapnya</a>
+  </section>
+
+  
+      <footer>
+        <div class="footer-container"data-aos="fade-up">
+          
+          <!-- Logo -->
+          <div class="footer-logo">
+            <img src="img/logo.png" alt="Logo SDN Simokerto 1">
+            <h3>SDN SIMOKERTO 1</h3>
+            <p>SURABAYA</p>
+          </div>
+      
+          <!-- Menu + Kontak -->
+          <div class="footer-info">
+            <div class="footer-menu">
+              <h4>Menu Cepat</h4>
+              <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="foto.html">Galeri Foto</a></li>
+                <li><a href="video.html">Galeri Video</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+              </ul>
+            </div>
+            <div class="footer-kontak">
+              <h4>Kontak</h4>
+              <p><i class="fas fa-map-marker-alt"></i> Jl. Simolawang Baru I No.8,<br>     Kec. Simokerto, Surabaya,<br>    Jawa Timur 60143</p>
+              <p><i class="fas fa-phone-alt"></i> (031) 3711162</p>
+              <p><i class="fas fa-envelope"></i> sdnsimokerto.satu@gmail.com</p>
+            </div>
+          </div>
+      
+          <!-- Maps -->
+          <div class="footer-maps">
+            <h4>Lokasi Kami</h4>
+            <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.358413628015!2d112.74806647499606!3d-7.238979871254835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f911d30b37f3%3A0x1e14fa017d0f717f!2sSDN%20Simokerto%20I!5e0!3m2!1sid!2sid!4v1727858912345!5m2!1sid!2sid" 
+            width="100%" height="200" style="border:0; border-radius:8px;" 
+            allowfullscreen="" loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          
+          </div>
+      
+        </div>
+      
+        <!-- Sosmed -->
+        <div class="footer-bottom">
+          <div class="sosmed">
+            <a href="https://www.instagram.com/sdnsimokerto1/"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/results?search_query=sdn+simokerto+1"><i class="fab fa-youtube"></i></a>
+          </div>
+          <p>© 2025 SDN SIMOKERTO 1 SURABAYA. All Rights Reserved.</p>
+        </div>
+      </footer>
+      
+      
+      <style>
+      footer {
+        background-color: #003399;
+        color: white;
+        margin-top: 30px;
+      }
+      
+      .footer-container {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr 1.5fr; /* logo | menu+kontak | maps */
+        gap: 30px;
+        padding: 30px 50px;
+        align-items: start;
+      }
+      
+      /* Logo lebih besar */
+      .footer-logo {
+        text-align: center;
+      }
+      .footer-logo img {
+        width: 150px;
+        margin-bottom: 10px;
+      }
+      .footer-logo h3 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .footer-logo p {
+        margin: 0;
+      }
+      
+      /* Menu & kontak jadi 2 baris */
+      .footer-info {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+      }
+      .footer-menu ul {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-menu ul li {
+        margin: 6px 0;
+      }
+      .footer-menu ul li a {
+        color: white;
+        text-decoration: none;
+      }
+      .footer-menu ul li a:hover {
+        text-decoration: underline;
+      }
+      
+      /* Maps */
+      .footer-maps iframe {
+        border-radius: 8px;
+      }
+      
+      /* Sosmed */
+      .footer-bottom {
+        text-align: center;
+        padding: 15px;
+        border-top: 1px solid rgba(255,255,255,0.3);
+      }
+      .sosmed a {
+        color: white;
+        margin: 0 8px;
+        font-size: 20px;
+        text-decoration: none;
+      }
+      </style>
+      
+  </body>
+  <!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 2000,   // durasi animasi (ms)
+    once: true,       // animasi hanya sekali saat muncul
+    offset: 100       // jarak sebelum animasi dimulai
+  });
+</script>
+
+  <script>
+
+    
+
+    // Toggle menu di mobile
+const menuToggle = document.querySelector(".menu-toggle");
+const navMenu = document.querySelector("nav ul");
+
+menuToggle.addEventListener("click", () => {
+  navMenu.classList.toggle("show");
+});
+
+    
+ // ================= HERO SECTION ==================
+const heroImages = document.querySelectorAll(".hero img");
+const prevHero = document.querySelector(".prev-btn");
+const nextHero = document.querySelector(".next-btn");
+let heroIndex = 0;
+
+function showHero(n) {
+  heroImages.forEach(img => img.classList.remove("active"));
+  heroIndex = (n + heroImages.length) % heroImages.length;
+  heroImages[heroIndex].classList.add("active");
+}
+
+function nextHeroSlide() { showHero(heroIndex + 1); }
+function prevHeroSlide() { showHero(heroIndex - 1); }
+
+nextHero.addEventListener("click", nextHeroSlide);
+prevHero.addEventListener("click", prevHeroSlide);
+
+// auto jalan tiap 4 detik
+setInterval(nextHeroSlide, 4000);
+
+showHero(heroIndex); // tampilkan pertama kali
+
+
+// ================= CAROUSEL GALERI ==================
+const track = document.querySelector('.carousel-track');
+const slides = Array.from(track.children);
+const prevBtn = document.querySelector('.carousel-btn.prev');
+const nextBtn = document.querySelector('.carousel-btn.next');
+
+let index = 0;
+const slidesToShow = 3;
+
+function updateCarousel() {
+  const slideWidth = slides[0].offsetWidth + 10;
+  track.style.transition = "transform 0.6s ease-in-out";
+  track.style.transform = `translateX(${-index * slideWidth}px)`;
+}
+
+nextBtn.addEventListener("click", () => {
+  index++;
+  if (index > slides.length - slidesToShow) index = 0;
+  updateCarousel();
+});
+
+prevBtn.addEventListener("click", () => {
+  index--;
+  if (index < 0) index = slides.length - slidesToShow;
+  updateCarousel();
+});
+
+// auto jalan tiap 3 detik
+setInterval(() => {
+  index++;
+  if (index > slides.length - slidesToShow) index = 0;
+  updateCarousel();
+}, 3000);
+
+updateCarousel();
+
+  // Update ukuran saat resize
+  window.addEventListener("resize", () => {
+    slideWidth = slides[0].getBoundingClientRect().width + 20;
+    track.style.transition = "none";
+    track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+  });
+
+  prev.addEventListener('click', () => manualScroll(1));
+  next.addEventListener('click', () => manualScroll(-1));
+  // Responsif: update posisi jika ukuran layar berubah
+  window.addEventListener('resize', updateCarousel);
+  function showSection(section) {
+      const sekolah = document.getElementById('profil-sekolah');
+      const guru = document.getElementById('profil-guru');
+      if(section === 'sekolah') {
+        sekolah.classList.remove('hidden');
+        guru.classList.add('hidden');
+      } else if(section === 'guru') {
+        guru.classList.remove('hidden');
+        sekolah.classList.add('hidden');
+      }
+    }
+
+    let slideIndex = 0;
+    
+
+
+    function showSlide(n) {
+      slides.forEach((slide) => slide.classList.remove("active"));
+      slideIndex = (n + slides.length) % slides.length; // supaya muter
+      slides[slideIndex].classList.add("active");
+    }
+
+    function nextSlide() {
+      showSlide(slideIndex + 1);
+    }
+
+    function prevSlide() {
+      showSlide(slideIndex - 1);
+    }
+
+    // otomatis ganti setiap 4 detik
+    setInterval(nextSlide, 4000);
+
+    // tombol manual
+    nextBtn.addEventListener("click", nextSlide);
+    prevBtn.addEventListener("click", prevSlide);
+
+    // tampilkan slide pertama
+    showSlide(slideIndex);
+
+
+
+    
+
+  </script>
+
+  </html>
